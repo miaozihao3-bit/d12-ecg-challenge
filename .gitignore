@@ -1,0 +1,15 @@
+# 只放行源码与说明；数据、权重、提交包、日志一律不进库
+/*
+!/.gitignore
+!/README.md
+!/submission/
+/submission/*
+!/submission/*.py
+!/submission/requirements.txt
+!/submission/calib_mean.json
+# 数据获取与打包类脚本不入库：暴露赛事数据通道，且对展示无价值
+/submission/download_*.py
+/submission/official_download.py
+/submission/test_*.py
+/submission/make_package.py
+/submission/report_final.py
