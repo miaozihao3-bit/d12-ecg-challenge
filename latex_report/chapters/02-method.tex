@@ -1,0 +1,96 @@
+\chapter{作品方案设计及实现}
+
+\section{技术路线}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_arch.png}
+\caption{技术路线：先对齐与兜底，再进入 VCG 瓶颈生成}
+\label{fig:arch}
+\end{figure}
+
+技术路线的核心判断是：\textbf{先解决“输入与金标准是否同一时间轴”，再谈模型容量}。在官方测试中，四设备独立启动、多数记录与金标准窗口无重叠，若无对齐与兜底，整段 CC 会直接塌到 0.045--0.054；对齐与兜底解决后，模型能力才成为主要矛盾。
+
+\section{技术方案对比}
+
+\begin{table}[htbp]
+\centering
+\caption{技术方案对比与裁决}
+\label{tab:compare}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+方案 & 结果 & 裁决 \\
+\midrule
+直接回归 12 通道 & 导联矛盾、幅度塌缩 & 否决 \\
+数据驱动 PCA 投影（$12\times3$） & 往返 CC 0.5628 & 否决 \\
+固定物理 $\mathbf{A}$ 投影（VCG 瓶颈） & 往返 CC 0.8690 & 采用 \\
+WaveNet 主干 & 局部形态建模强，1.6M 参数 & 采用 \\
+Transformer 主干 & 单导 val 0.402 $<$ WaveNet 0.473 & 否决 \\
+S4D / Mamba 主干 & 训练速度约为 WaveNet 的 1/17 & 否决 \\
+整段 60000 点训练 & S 协议 gen1 0.7558 & 否决 \\
+整段单次前向推理 & 同口径 0.7338--0.7456 & 否决 \\
+PTB-XL 两阶段预训练 & S 协议 +0.0029 & 不追 \\
+体脂秤可学习映射头 & 切段 CC 0.071$\rightarrow$0.179 & 保留但不计分 \\
+零初始化残差头（v15） & 官方 +0.0140 & 采用 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{关键实现}
+
+\subsection{VCG 瓶颈与残差头}
+
+模型主干采用 WaveNet\cite{wavenet2016}，输出 3 通道 VCG，经固定矩阵 $\mathbf{A}$ 投影为 12 导：
+\begin{equation}\label{eq:pipeline}
+\text{输入 }(C,5000)\rightarrow\text{WaveNet}\rightarrow \mathbf{v}(t)\,(3,5000)\rightarrow \mathbf{A}\mathbf{v}(t)\rightarrow 12\text{ 导}.
+\end{equation}
+固定 $\mathbf{A}$ 用 \texttt{register\_buffer} 注册、不参与梯度，输出天然满足 Einthoven/Goldberger 关系\cite{einthoven1903}。与“直接回归 12 通道”相比，输出维度从 12 降到 3，学习目标更紧凑，且不会出现导联矛盾。
+
+真实体表电场并非理想线性投影，因此在输出端加入零初始化 MLP 残差头：
+\begin{equation}\label{eq:res}
+\hat{\mathbf{E}}(t)=\mathbf{A}\mathbf{v}(t)+f_{\mathrm{res}}(\mathbf{v}(t)),
+\end{equation}
+$f_{\mathrm{res}}$ 为逐时刻 $1\times1$ 卷积 MLP（$3\rightarrow32\rightarrow12$，524 参数），末层零初始化，主干 1,596,163 参数全部冻结。零初始化保证训练起点与上一版逐位一致，最坏情况学成零残差即可无损回退。官方实测残差头带来 +0.0140，其中胸导 +0.021 远大于肢体 +0.006（V5 +0.033、V4 +0.027），与“胸导是 3 维 VCG 表示最不充分的导联”这一物理判断一致。
+
+\subsection{相位校准与低置信兜底}
+
+四设备独立启动，输入相对 d12 的启动偏移可达分钟级。本作品对每个任务输入的 I 类参考与 d12 I 导做 FFT 互相关，\textbf{全范围搜索}滞后并做亚样本抛物线精化；对齐强度不足时自动排查 fs 双倍/减半错误。早期 $\pm10$~s 限幅导致官方预测试 $r=0.045$；改为全范围后，构造的 0/15/45/90~s 偏移验证集全部完整恢复。官方一轮的 RMSE 299 $\approx \sqrt{2}\times231$、$r$ 恒为零；二轮 50 人明细中 1 人 d6 为 0.73，其余接近零；本地预测 0.7574，官方 0.7721。
+
+当对齐置信度低于 0.35（真同步 0.5--1.0 与异步噪声 $\le0.25$ 的分离带）或金标准窗覆盖率低于 80\% 时，判定输入与金标准无有效时间重叠，任务在信息上不可解。程序改用官方随每被试提供的 \textbf{d12 I 导}作为生成输入，走单导生成集成；真实重叠被试不受影响。该兜底自 v12 起采用，并已通过提交邮件向组委会书面披露。接口明确 d12 只返回 I 导，本作品\textbf{未使用 d12 的其他导联}。
+
+\subsection{重叠推理与集成}
+
+推理时以 2 拍步进切 5 拍窗口（每点约 2.5 段覆盖），首尾段强制延伸至信号端点，重叠区简单平均融合。该改动（v14）在本地双协议上带来 +0.0169（同步）/ +0.0147（异步），官方实测 +0.0127，41 升 / 9 平 / 0 退。Hann 加权实测劣化 0.006，已弃用。
+
+最终交付集成：gen1 = v15 双 seed；gen6\_d6 = res6 单模型（mix1 主干 + 残差头）；gen6\_scale = tzcmap（体脂秤映射头 + res6 主干 + 0.5~Hz 高通）。v15.1 相对 v15 的改动仅在 d6/scale 的非兜底分支，官方全兜底形态下几乎不触发。
+
+\subsection{官方接口与 EXE 工程}
+
+程序严格通过官方 \texttt{input.py} 读取、官方 \texttt{output.py} 保存，三件套与接口文档逐字节一致。工程加固包括：
+\begin{itemize}
+\item 输出前统一过官方 \texttt{preprocess\_signal}（100~Hz 低通 + 减 0.3~Hz 基线 + 500~Hz），截取前 60000 点；
+\item 输入不足 120~s 循环延拓，超出按 d12 对齐窗裁剪；
+\item 缺手表用 d6 的 I、缺体脂秤用 d6 肢体六导、缺 d6 用体脂秤通道，三任务永不缺列；
+\item 读取级故障$\rightarrow$逐设备抢救；处理级故障$\rightarrow$零输出 CSV；
+\item 启动时清理 \texttt{results/} 下历史 CSV，满足“每次运行生成本轮完整结果，不得混入旧结果”；
+\item PyInstaller 单文件，CPU 运行，官方样例 16.4~s、真实 2 分钟数据约 63~s/人，均在 75~s 预算内。
+\end{itemize}
+
+\section{主要算法程序}
+
+\begin{table}[htbp]
+\centering
+\caption{主要算法程序}
+\label{tab:files}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+文件 & 功能 \\
+\midrule
+\texttt{input.py} / \texttt{output.py} / \texttt{preprocess.py} & 官方输入/输出/预处理接口 \\
+\texttt{predict\_official.py} & EXE 入口：逐人读取、三任务生成、校准/兜底/60000 点、保存 CSV \\
+\texttt{models.py} & VCGProjector、VCGWaveNetE、VCGWaveNetER、LeadMapVCGWaveNetER \\
+\texttt{train.py} / \texttt{train\_res.py} & 基础训练与零初始化残差头训练（cc\_only、memmap 惰性加载） \\
+\texttt{prep\_data.py} / \texttt{train\_tzc\_map.py} & 数据派生与体脂秤映射头训练 \\
+\bottomrule
+\end{tabularx}
+\end{table}

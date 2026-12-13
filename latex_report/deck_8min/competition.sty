@@ -1,0 +1,13 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{competition}[2026/10/28 Competition defense labels]
+\ExplSyntaxOn
+\cs_set:Npn \defense@stagetext { 参赛作品答辩 }
+\ExplSyntaxOff
+\renewcommand\defense@infotable{%
+  \renewcommand\arraystretch{1.1}%
+  \begin{tabular}{@{}r@{\hspace{0.25em}}l@{}}
+    汇报人：& \insertauthor\\
+    赛\quad 道：& \defense@subject\\
+    版\quad 本：& v15.1
+  \end{tabular}}
+\endinput

@@ -1,0 +1,550 @@
+{
+  "thesis_root": "D:/obsidian/obsidian/竞赛/latex_report",
+  "main_tex": "main.tex",
+  "degree": "unknown",
+  "meta": {
+    "title_zh": "基于 VCG 瓶颈架构的稀疏导联 12 导联 ECG 生成系统设计及应用",
+    "title_en": "",
+    "author": "队伍 5617",
+    "school": "—",
+    "subject": "智能穿戴与运动健康技术赛道 赛题一",
+    "date": "2026 年 10 月",
+    "supervisor": "—",
+    "supervisor_title": "—",
+    "title_lines": [
+      "基于 VCG 瓶颈架构的稀疏导联 12 导联 ECG 生成系统设计及应用"
+    ]
+  },
+  "logo": null,
+  "graphicspath": [],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "作品概述",
+      "short_title": null,
+      "source": "chapters/01-overview.tex:1",
+      "role_suggestion": "intro",
+      "role_evidence": "第 1 章",
+      "sections": [
+        {
+          "number": "1.1",
+          "title": "背景及意义",
+          "short_title": null,
+          "source": "chapters/01-overview.tex:3",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "1.2",
+          "title": "研究基础",
+          "short_title": null,
+          "source": "chapters/01-overview.tex:9",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "1.3",
+          "title": "需求分析",
+          "short_title": null,
+          "source": "chapters/01-overview.tex:19",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "1.4",
+          "title": "研究目标与已实现指标",
+          "short_title": null,
+          "source": "chapters/01-overview.tex:35",
+          "kind": "method",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "作品方案设计及实现",
+      "short_title": null,
+      "source": "chapters/02-method.tex:1",
+      "role_suggestion": "foundation",
+      "role_evidence": "不是第 1 章或最后一章，节题不含「实验」「案例」「结果分析」「仿真」",
+      "sections": [
+        {
+          "number": "2.1",
+          "title": "技术路线",
+          "short_title": null,
+          "source": "chapters/02-method.tex:3",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "2.2",
+          "title": "技术方案对比",
+          "short_title": null,
+          "source": "chapters/02-method.tex:14",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "2.3",
+          "title": "关键实现",
+          "short_title": null,
+          "source": "chapters/02-method.tex:39",
+          "kind": "method",
+          "subsections": [
+            {
+              "number": "2.3.1",
+              "title": "VCG 瓶颈与残差头",
+              "short_title": null,
+              "source": "chapters/02-method.tex:41"
+            },
+            {
+              "number": "2.3.2",
+              "title": "相位校准与低置信兜底",
+              "short_title": null,
+              "source": "chapters/02-method.tex:55"
+            },
+            {
+              "number": "2.3.3",
+              "title": "重叠推理与集成",
+              "short_title": null,
+              "source": "chapters/02-method.tex:61"
+            },
+            {
+              "number": "2.3.4",
+              "title": "官方接口与 EXE 工程",
+              "short_title": null,
+              "source": "chapters/02-method.tex:67"
+            }
+          ]
+        },
+        {
+          "number": "2.4",
+          "title": "主要算法程序",
+          "short_title": null,
+          "source": "chapters/02-method.tex:79",
+          "kind": "method",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "测试方案与结果",
+      "short_title": null,
+      "source": "chapters/03-results.tex:1",
+      "role_suggestion": "research",
+      "role_evidence": "其余章",
+      "sections": [
+        {
+          "number": "3.1",
+          "title": "测试方案",
+          "short_title": null,
+          "source": "chapters/03-results.tex:3",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "3.2",
+          "title": "官方评测结果分析",
+          "short_title": null,
+          "source": "chapters/03-results.tex:12",
+          "kind": "experiment",
+          "subsections": []
+        },
+        {
+          "number": "3.3",
+          "title": "分导联与逐人分析",
+          "short_title": null,
+          "source": "chapters/03-results.tex:41",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "3.4",
+          "title": "工程指标",
+          "short_title": null,
+          "source": "chapters/03-results.tex:69",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "3.5",
+          "title": "可行性与创新",
+          "short_title": null,
+          "source": "chapters/03-results.tex:88",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "3.6",
+          "title": "局限",
+          "short_title": null,
+          "source": "chapters/03-results.tex:106",
+          "kind": "method",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "总结与展望",
+      "short_title": null,
+      "source": "chapters/04-conclusion.tex:1",
+      "role_suggestion": "conclusion",
+      "role_evidence": "章题含「总结与展望」",
+      "sections": [
+        {
+          "number": "4.1",
+          "title": "作品展示",
+          "short_title": null,
+          "source": "chapters/04-conclusion.tex:3",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "4.2",
+          "title": "主要工作与创新",
+          "short_title": null,
+          "source": "chapters/04-conclusion.tex:19",
+          "kind": "method",
+          "subsections": []
+        },
+        {
+          "number": "4.3",
+          "title": "展望",
+          "short_title": null,
+          "source": "chapters/04-conclusion.tex:29",
+          "kind": "method",
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "fig:arch",
+      "number": "2.1",
+      "number_source": "aux",
+      "caption": "技术路线：先对齐与兜底，再进入 VCG 瓶颈生成",
+      "chapter": 2,
+      "section": "2.1",
+      "subsection": null,
+      "files": [
+        {
+          "path": "figures/fig_arch.png",
+          "resolved": "figures/fig_arch.png",
+          "exists": true
+        }
+      ],
+      "subfigures": [],
+      "source": "chapters/02-method.tex:5"
+    },
+    {
+      "label": "fig:ablation",
+      "number": "3.1",
+      "number_source": "aux",
+      "caption": "关键改动的消融对比",
+      "chapter": 3,
+      "section": "3.2",
+      "subsection": null,
+      "files": [
+        {
+          "path": "figures/fig_ablation.png",
+          "resolved": "figures/fig_ablation.png",
+          "exists": true
+        }
+      ],
+      "subfigures": [],
+      "source": "chapters/03-results.tex:34"
+    },
+    {
+      "label": "fig:perlead",
+      "number": "3.2",
+      "number_source": "aux",
+      "caption": "分导联相关系数（gen1，50 人）",
+      "chapter": 3,
+      "section": "3.3",
+      "subsection": null,
+      "files": [
+        {
+          "path": "figures/fig_per_lead_cc.png",
+          "resolved": "figures/fig_per_lead_cc.png",
+          "exists": true
+        }
+      ],
+      "subfigures": [],
+      "source": "chapters/03-results.tex:43"
+    },
+    {
+      "label": "fig:ceiling",
+      "number": "3.3",
+      "number_source": "aux",
+      "caption": "单导信息论上限分析",
+      "chapter": 3,
+      "section": "3.6",
+      "subsection": null,
+      "files": [
+        {
+          "path": "figures/fig_ceiling.png",
+          "resolved": "figures/fig_ceiling.png",
+          "exists": true
+        }
+      ],
+      "subfigures": [],
+      "source": "chapters/03-results.tex:108"
+    },
+    {
+      "label": "fig:waveform",
+      "number": "4.1",
+      "number_source": "aux",
+      "caption": "生成 12 导联与金标准波形对照",
+      "chapter": 4,
+      "section": "4.1",
+      "subsection": null,
+      "files": [
+        {
+          "path": "figures/fig_waveform.png",
+          "resolved": "figures/fig_waveform.png",
+          "exists": true
+        }
+      ],
+      "subfigures": [],
+      "source": "chapters/04-conclusion.tex:5"
+    }
+  ],
+  "tables": [
+    {
+      "label": "tab:targets",
+      "number": "1.1",
+      "number_source": "aux",
+      "caption": "研究目标与官方评测结果",
+      "chapter": 1,
+      "section": "1.4",
+      "subsection": null,
+      "tabular_source": "\\begin{tabularx}{\\linewidth}{lX}\n\\toprule\n目标 & 已实现 \\\\\n\\midrule\ngen1 单导 $\\rightarrow$ 12 导，整段 CC 最大化（50\\% 权重） & 官方 $r=0.7986$ \\\\\ngen6\\_d6 六导 $\\rightarrow$ 12 导（25\\%） & 官方 $r=0.7999$ \\\\\ngen6\\_scale 体脂秤 $\\rightarrow$ 12 导（25\\%） & 官方 $r=0.7986$ \\\\\n三任务加权总分 & 官方 $0.7989$（六轮） \\\\\nEXE 独立运行、CPU 预算内 & 约 63~s/人（预算 75~s） \\\\\n输出格式与缺失兜底 & 39 列 / $12\\times60000$ @500~Hz / 三任务永不缺人 \\\\\n\\bottomrule\n\\end{tabularx}",
+      "source": "chapters/01-overview.tex:37"
+    },
+    {
+      "label": "tab:compare",
+      "number": "2.1",
+      "number_source": "aux",
+      "caption": "技术方案对比与裁决",
+      "chapter": 2,
+      "section": "2.2",
+      "subsection": null,
+      "tabular_source": "\\begin{tabularx}{\\linewidth}{lXX}\n\\toprule\n方案 & 结果 & 裁决 \\\\\n\\midrule\n直接回归 12 通道 & 导联矛盾、幅度塌缩 & 否决 \\\\\n数据驱动 PCA 投影（$12\\times3$） & 往返 CC 0.5628 & 否决 \\\\\n固定物理 $\\mathbf{A}$ 投影（VCG 瓶颈） & 往返 CC 0.8690 & 采用 \\\\\nWaveNet 主干 & 局部形态建模强，1.6M 参数 & 采用 \\\\\nTransformer 主干 & 单导 val 0.402 $<$ WaveNet 0.473 & 否决 \\\\\nS4D / Mamba 主干 & 训练速度约为 WaveNet 的 1/17 & 否决 \\\\\n整段 60000 点训练 & S 协议 gen1 0.7558 & 否决 \\\\\n整段单次前向推理 & 同口径 0.7338--0.7456 & 否决 \\\\\nPTB-XL 两阶段预训练 & S 协议 +0.0029 & 不追 \\\\\n体脂秤可学习映射头 & 切段 CC 0.071$\\rightarrow$0.179 & 保留但不计分 \\\\\n零初始化残差头（v15） & 官方 +0.0140 & 采用 \\\\\n\\bottomrule\n\\end{tabularx}",
+      "source": "chapters/02-method.tex:16"
+    },
+    {
+      "label": "tab:files",
+      "number": "2.2",
+      "number_source": "aux",
+      "caption": "主要算法程序",
+      "chapter": 2,
+      "section": "2.4",
+      "subsection": null,
+      "tabular_source": "\\begin{tabularx}{\\linewidth}{lX}\n\\toprule\n文件 & 功能 \\\\\n\\midrule\n\\texttt{input.py} / \\texttt{output.py} / \\texttt{preprocess.py} & 官方输入/输出/预处理接口 \\\\\n\\texttt{predict\\_official.py} & EXE 入口：逐人读取、三任务生成、校准/兜底/60000 点、保存 CSV \\\\\n\\texttt{models.py} & VCGProjector、VCGWaveNetE、VCGWaveNetER、LeadMapVCGWaveNetER \\\\\n\\texttt{train.py} / \\texttt{train\\_res.py} & 基础训练与零初始化残差头训练（cc\\_only、memmap 惰性加载） \\\\\n\\texttt{prep\\_data.py} / \\texttt{train\\_tzc\\_map.py} & 数据派生与体脂秤映射头训练 \\\\\n\\bottomrule\n\\end{tabularx}",
+      "source": "chapters/02-method.tex:81"
+    },
+    {
+      "label": "tab:rounds",
+      "number": "3.1",
+      "number_source": "aux",
+      "caption": "官方六轮评测",
+      "chapter": 3,
+      "section": "3.2",
+      "subsection": null,
+      "tabular_source": "\\begin{tabular}{llll}\n\\toprule\n轮次 & 版本 & 官方总分 & 关键改动 \\\\\n\\midrule\n1 & v10.1 & 0.045 & 相位错位，诊断起点 \\\\\n2 & v11 & 0.054 & 全范围滞后搜索 \\\\\n3 & v12 & 0.7721 & 相位校准重写 + 低置信兜底 \\\\\n4 & v14 & 0.7848 & 重叠滑窗推理 \\\\\n5 & v15 & 0.7988 & 零初始化残差头 \\\\\n6 & v15.1 & 0.7989 & res6：仅 1 名被试的 d6 +0.025 \\\\\n\\bottomrule\n\\end{tabular}",
+      "source": "chapters/03-results.tex:14"
+    },
+    {
+      "label": "tab:perlead",
+      "number": "3.2",
+      "number_source": "aux",
+      "caption": "分导联均值（gen1，50 人）",
+      "chapter": 3,
+      "section": "3.3",
+      "subsection": null,
+      "tabular_source": "\\begin{tabular}{lccccccccccc}\n\\toprule\n导联 & II & III & aVR & aVL & aVF & V1 & V2 & V3 & V4 & V5 & V6 \\\\\n\\midrule\n$r$ & 0.865 & 0.726 & 0.909 & 0.767 & 0.811 & 0.728 & 0.843 & 0.697 & 0.808 & 0.876 & 0.755 \\\\\n\\bottomrule\n\\end{tabular}",
+      "source": "chapters/03-results.tex:50"
+    },
+    {
+      "label": "tab:engineering",
+      "number": "3.3",
+      "number_source": "aux",
+      "caption": "工程指标",
+      "chapter": 3,
+      "section": "3.4",
+      "subsection": null,
+      "tabular_source": "\\begin{tabularx}{\\linewidth}{lX}\n\\toprule\n指标 & 结果 \\\\\n\\midrule\nEXE & 184.7~MiB 单文件，无需 Python/GPU \\\\\n运行时 & 官方样例 16.4~s；真实 2 分钟数据约 63~s/人（预算 75~s） \\\\\n输出 & 39 列、60001 行、$12\\times60000$ 点 @500~Hz、$\\mu$V、全有限 \\\\\n鲁棒性 & 单设备损坏$\\rightarrow$抢救；全设备损坏$\\rightarrow$零输出；三任务 CSV 永不缺人 \\\\\n交付包 & v15.1：36 文件、207.2~MB，EXE MD5 与构建产物一致 \\\\\n\\bottomrule\n\\end{tabularx}",
+      "source": "chapters/03-results.tex:71"
+    }
+  ],
+  "equations": [
+    {
+      "label": "eq:vcg",
+      "number": "1.1",
+      "number_source": "aux",
+      "labels": [
+        {
+          "label": "eq:vcg",
+          "number": "1.1",
+          "number_source": "aux"
+        }
+      ],
+      "env": "equation",
+      "tex": "\\label{eq:vcg}\n\\mathbf{E}(t)=\\mathbf{A}\\mathbf{v}(t),\n",
+      "chapter": 1,
+      "section": "1.2",
+      "subsection": null,
+      "source": "chapters/01-overview.tex:12"
+    },
+    {
+      "label": "eq:score",
+      "number": "1.2",
+      "number_source": "aux",
+      "labels": [
+        {
+          "label": "eq:score",
+          "number": "1.2",
+          "number_source": "aux"
+        }
+      ],
+      "env": "equation",
+      "tex": "\\label{eq:score}\nS=0.50R_{\\mathrm{gen1}}+0.25R_{\\mathrm{scale}}+0.25R_{\\mathrm{d6}}.\n",
+      "chapter": 1,
+      "section": "1.3",
+      "subsection": null,
+      "source": "chapters/01-overview.tex:29"
+    },
+    {
+      "label": "eq:pipeline",
+      "number": "2.1",
+      "number_source": "aux",
+      "labels": [
+        {
+          "label": "eq:pipeline",
+          "number": "2.1",
+          "number_source": "aux"
+        }
+      ],
+      "env": "equation",
+      "tex": "\\label{eq:pipeline}\n\\text{输入 }(C,5000)\\rightarrow\\text{WaveNet}\\rightarrow \\mathbf{v}(t)\\,(3,5000)\\rightarrow \\mathbf{A}\\mathbf{v}(t)\\rightarrow 12\\text{ 导}.\n",
+      "chapter": 2,
+      "section": "2.3",
+      "subsection": "2.3.1",
+      "source": "chapters/02-method.tex:44"
+    },
+    {
+      "label": "eq:res",
+      "number": "2.2",
+      "number_source": "aux",
+      "labels": [
+        {
+          "label": "eq:res",
+          "number": "2.2",
+          "number_source": "aux"
+        }
+      ],
+      "env": "equation",
+      "tex": "\\label{eq:res}\n\\hat{\\mathbf{E}}(t)=\\mathbf{A}\\mathbf{v}(t)+f_{\\mathrm{res}}(\\mathbf{v}(t)),\n",
+      "chapter": 2,
+      "section": "2.3",
+      "subsection": "2.3.1",
+      "source": "chapters/02-method.tex:50"
+    },
+    {
+      "label": "eq:anatomy",
+      "number": "4.1",
+      "number_source": "aux",
+      "labels": [
+        {
+          "label": "eq:anatomy",
+          "number": "4.1",
+          "number_source": "aux"
+        }
+      ],
+      "env": "equation",
+      "tex": "\\label{eq:anatomy}\n\\mathbf{A}_i=\\mathbf{A}_{\\mathrm{phys}}+g(\\mathbf{u}_i)\\Delta\\mathbf{A}_{\\mathrm{lowrank}},\n",
+      "chapter": 4,
+      "section": "4.3",
+      "subsection": null,
+      "source": "chapters/04-conclusion.tex:36"
+    }
+  ],
+  "algorithms": [],
+  "publications": [
+    {
+      "id": "P1",
+      "category": "",
+      "text": "参赛程序 v15.1：Windows 单文件 EXE，36 文件 / 207.2 MB。",
+      "chapters": []
+    },
+    {
+      "id": "P2",
+      "category": "",
+      "text": "官方六轮评测总分 0.7989（gen1 0.7986 / gen6_scale 0.7986 / gen6_d6 0.7999）。",
+      "chapters": []
+    },
+    {
+      "id": "P3",
+      "category": "",
+      "text": "完整复现链：训练与推理源码、4 个交付权重、校准表、README。",
+      "chapters": []
+    }
+  ],
+  "conclusion": {
+    "chapter": 4,
+    "contributions": [
+      "可执行程序：参赛程序.exe，与 test_data 同级放置即可自动处理全部被试，输出 results/ 下的编号 CSV。",
+      "结果文件：每被试 39 列 CSV，含 gen1 / gen6_scale / gen6_d6 三任务各 12 导 $$ 60000 点 @500 Hz。",
+      "图表：技术路线、消融对比、信息论上限、分导联 CC、生成波形对照。",
+      "复现材料：训练/推理源码、4 个交付权重、calib_mean.json、README。",
+      "提出 VCG 生成瓶颈：模型只输出 3 通道心电向量，经固定物理 $A$ 投影为 12 导，从结构上保证导联一致性。",
+      "提出零初始化输出残差头：524 参数、主干冻结，官方增益 +0.0140，最坏情况无损回退。",
+      "建立诊断闭环：从官方总分级别的反馈出发，用签名对照法定位相位错位与无重叠，三次本地预测偏差 $0.002$。",
+      "完成官方接口适配与工程加固：三件套逐字节一致，CPU 单文件 EXE 在 75 s 预算内完成 50 人评测。",
+      "系统记录负结果：整段推理 $-0.04$、PTB 两阶段 +0.0029、体脂秤映射头官方零触发，明确单导信息论上限。"
+    ],
+    "outlook": [
+      "若官方允许 d12 多导参考：本地“兜底六导化”实验在 S 协议可兑现约 +0.0125（gen6_scale 0.7768$$0.8269），是最直接的上行空间；当前因接口仅返回 I 导而放弃。",
+      "外部 12 导联预训练：PTB-XL 两阶段在 S 协议仅 +0.0029，低于噪声地板；若引入 CPSC2018、Shaoxing 等多源数据并以官方 A 形态评估，仍值得作为赛后论文的对照实验。",
+      "整段建模：整段训练与整段推理均被同口径证伪（时序尺度错配、重叠平均降噪收益丢失）；未来若采用更长感受野或状态空间模型，需先解决 120 s 输入的尺度归一化问题。",
+      "解剖条件 A：个体胸廓几何、心脏位置与电极贴放差异是固定 $A$ 矩阵的主要残差来源。可基于官方 userinfo 的身高、体重、年龄、性别，用低秩 hypernetwork 预测 $A$ 的修正量： equation A_i=A_phys+g(u_i)A_lowrank, equation 其中肢体行严格固定以保留 Einthoven/Goldberger 恒等式，修正量零初始化、只作用于胸导行。已有证据表明“自由学习 $A$”不可行：PCA 基往返 CC 仅 0.5628、逐人 oracle $A$ 使 CC 崩溃（$-0.07$）、个体 $A$ 差异的 LOO 可推断性 $R^2=-2.2$、动态胸导字典 $A$ 为 0.4030 对固定 $A$ 0.4169。因此该方向必须走“物理锚定 + 低秩 + 零初始化”的强约束路线，预期增益 $<0.005$，属赛后论文与答辩展望。",
+      "生成式建模：扩散/流匹配可建模波形分布，但当前评分是整段 Pearson，确定性回归已直接优化该目标；生成式路线的价值更多在于形态多样性而非分数。"
+    ]
+  },
+  "macros": [
+    {
+      "name": "theschool",
+      "command": "def",
+      "definition": "\\def\\theschool{#1}",
+      "source": "main.tex:12"
+    },
+    {
+      "name": "thesubject",
+      "command": "def",
+      "definition": "\\def\\thesubject{#1}",
+      "source": "main.tex:13"
+    },
+    {
+      "name": "thesupervisor",
+      "command": "def",
+      "definition": "\\def\\thesupervisor{#1}",
+      "source": "main.tex:14"
+    },
+    {
+      "name": "thesupervisortitle",
+      "command": "def",
+      "definition": "\\def\\thesupervisortitle{#2}",
+      "source": "main.tex:14"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "W-LOGO",
+      "message": "未在 graphicspath 目录中找到校徽文件，可用 build_deck.py --logo 指定",
+      "source": null
+    }
+  ]
+}

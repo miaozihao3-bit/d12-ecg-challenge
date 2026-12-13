@@ -1,0 +1,588 @@
+meta:
+  stage: defense
+  theme: generic
+  minutes: 15
+  title_lines:
+  - 基于 VCG 瓶颈架构的稀疏导联 12 导联 ECG 生成系统设计及应用
+  author: 队伍 5617
+  supervisor: —
+  supervisor_title: —
+  subject: 智能穿戴与运动健康技术赛道 赛题一
+  school: —
+  date: 2026 年 10 月
+  logo: null
+  inventory_sha256: 1eb0d4db935198422a890b83d9766c13e927e96466b55b52b26aa5751bcdc9de
+  extra_packages: []
+  chapters:
+  - number: 1
+    title: 作品概述
+    role: intro
+  - number: 2
+    title: 作品方案设计及实现
+    role: foundation
+  - number: 3
+    title: 测试方案与结果
+    role: research
+  - number: 4
+    title: 总结与展望
+    role: conclusion
+frames:
+- id: cover
+  role: cover
+  layout: cover
+  chapter: null
+  notes:
+    say: 〔待填写〕
+    key: ''
+    seconds: 30
+    transition: 〔待填写〕
+    questions: []
+- id: toc
+  role: toc
+  layout: toc
+  chapter: 0
+  notes:
+    say: 〔待填写〕
+    key: ''
+    seconds: 20
+    transition: 〔待填写〕
+    questions: []
+- id: c1-background
+  role: background
+  layout: bullets
+  chapter: 1
+  section: 1.1 背景及意义
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 28
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/01-overview.tex:3
+  hints:
+  - 1.1 背景及意义
+- id: c1-status
+  role: status
+  layout: bullets
+  chapter: 1
+  section: 作品概述
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 28
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints: []
+- id: c1-challenges
+  role: challenges
+  layout: cards
+  chapter: 1
+  section: 作品概述
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 28
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints:
+  - 研究内容 1：第 3 章 测试方案与结果
+- id: c1-organization
+  role: organization
+  layout: bullets
+  chapter: 1
+  section: 作品概述
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 28
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints: []
+- id: c2-toc
+  role: toc
+  layout: toc
+  chapter: 2
+  notes:
+    say: 〔待填写〕
+    key: ''
+    seconds: 8
+    transition: 〔待填写〕
+    questions: []
+- id: c2-foundation
+  role: foundation
+  layout: equations-figure
+  chapter: 2
+  section: 2.1 技术路线
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures:
+  - label: fig:arch
+  equations:
+  - label: eq:pipeline
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 56
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/02-method.tex:3
+  - chapters/02-method.tex:14
+  - chapters/02-method.tex:39
+  - chapters/02-method.tex:79
+  - chapters/02-method.tex:5
+  - chapters/02-method.tex:44
+  hints:
+  - 2.1 技术路线
+  - 2.2 技术方案对比
+  - 2.3 关键实现
+  - 2.4 主要算法程序
+  - 图2-1 技术路线：先对齐与兜底，再进入 VCG 瓶颈生成
+  - 表2-1 技术方案对比与裁决
+  - 表2-2 主要算法程序
+  - 式(2-1)
+  - 式(2-2)
+- id: c3-toc
+  role: toc
+  layout: toc
+  chapter: 3
+  notes:
+    say: 〔待填写〕
+    key: ''
+    seconds: 8
+    transition: 〔待填写〕
+    questions: []
+- id: c3-intro
+  role: intro
+  layout: bullets
+  chapter: 3
+  section: 测试方案与结果
+  subsection: 研究内容 1：测试方案与结果
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints: []
+- id: c3-problem
+  role: problem
+  layout: bullets
+  chapter: 3
+  section: 测试方案与结果
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints: []
+- id: c3-method-1
+  role: method
+  layout: figure-bullets
+  chapter: 3
+  section: 3.1 测试方案
+  subsection: ''
+  position: left
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures:
+  - label: fig:perlead
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:3
+  - chapters/03-results.tex:41
+  - chapters/03-results.tex:43
+  hints:
+  - 3.1 测试方案
+  - 3.3 分导联与逐人分析
+  - 图3-2 分导联相关系数（gen1，50 人）
+  - 表3-2 分导联均值（gen1，50 人）
+- id: c3-method-2
+  role: method
+  layout: bullets
+  chapter: 3
+  section: 3.4 工程指标
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:69
+  - chapters/03-results.tex:88
+  hints:
+  - 3.4 工程指标
+  - 3.5 可行性与创新
+  - 表3-3 工程指标
+- id: c3-method-3
+  role: method
+  layout: figure-bullets
+  chapter: 3
+  section: 3.6 局限
+  subsection: ''
+  position: left
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures:
+  - label: fig:ceiling
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:106
+  - chapters/03-results.tex:108
+  hints:
+  - 3.6 局限
+  - 图3-3 单导信息论上限分析
+- id: c3-experiment-1
+  role: experiment
+  layout: figure
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets: []
+  figures:
+  - label: fig:ablation
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:12
+  - chapters/03-results.tex:34
+  hints:
+  - 3.2 官方评测结果分析
+  - 图3-1 关键改动的消融对比
+  - 表3-1 官方六轮评测
+- id: c3-experiment-2
+  role: experiment
+  layout: table
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets: []
+  figures: []
+  equations: []
+  table: tab:rounds
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:12
+  - chapters/03-results.tex:14
+  hints:
+  - 3.2 官方评测结果分析
+  - 图3-1 关键改动的消融对比
+  - 表3-1 官方六轮评测
+- id: c3-experiment-3
+  role: experiment
+  layout: bullets
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:12
+  hints:
+  - 3.2 官方评测结果分析
+  - 图3-1 关键改动的消融对比
+  - 表3-1 官方六轮评测
+- id: c3-experiment-4
+  role: experiment
+  layout: bullets
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:12
+  hints:
+  - 3.2 官方评测结果分析
+  - 图3-1 关键改动的消融对比
+  - 表3-1 官方六轮评测
+- id: c3-experiment-5
+  role: experiment
+  layout: bullets
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source:
+  - chapters/03-results.tex:12
+  hints:
+  - 3.2 官方评测结果分析
+  - 图3-1 关键改动的消融对比
+  - 表3-1 官方六轮评测
+- id: c3-summary
+  role: summary
+  layout: paper-summary
+  chapter: 3
+  section: 测试方案与结果
+  subsection: ''
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 53
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints: []
+- id: c4-toc
+  role: toc
+  layout: toc
+  chapter: 4
+  notes:
+    say: 〔待填写〕
+    key: ''
+    seconds: 8
+    transition: 〔待填写〕
+    questions: []
+- id: c4-innovation
+  role: innovation
+  layout: cards
+  chapter: 4
+  section: 总结与展望
+  subsection: 01　主要创新点
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 23
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints:
+  - 研究内容 1：第 3 章 测试方案与结果
+  - 可执行程序：参赛程序.exe，与 test_data 同级放置即可自动处理全部被试，输出 results/ 下的编号 CSV。
+  - 结果文件：每被试 39 列 CSV，含 gen1 / gen6_scale / gen6_d6 三任务各 12 导 $$ 60000 点 @500 Hz。
+  - 图表：技术路线、消融对比、信息论上限、分导联 CC、生成波形对照。
+  - 复现材料：训练/推理源码、4 个交付权重、calib_mean.json、README。
+  - 提出 VCG 生成瓶颈：模型只输出 3 通道心电向量，经固定物理 $A$ 投影为 12 导，从结构上保证导联一致性。
+  - 提出零初始化输出残差头：524 参数、主干冻结，官方增益 +0.0140，最坏情况无损回退。
+  - 建立诊断闭环：从官方总分级别的反馈出发，用签名对照法定位相位错位与无重叠，三次本地预测偏差 $0.002$。
+  - 完成官方接口适配与工程加固：三件套逐字节一致，CPU 单文件 EXE 在 75 s 预算内完成 50 人评测。
+  - 系统记录负结果：整段推理 $-0.04$、PTB 两阶段 +0.0029、体脂秤映射头官方零触发，明确单导信息论上限。
+- id: c4-outlook
+  role: outlook
+  layout: outlook
+  chapter: 4
+  section: 总结与展望
+  subsection: 02　未来研究展望
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  - 〔待填写〕
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 23
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints:
+  - 若官方允许 d12 多导参考：本地“兜底六导化”实验在 S 协议可兑现约 +0.0125（gen6_scale 0.7768$$0.8269），是最直接的上行空间；当前因接口仅返回 I 导而放弃。
+  - 外部 12 导联预训练：PTB-XL 两阶段在 S 协议仅 +0.0029，低于噪声地板；若引入 CPSC2018、Shaoxing 等多源数据并以官方 A 形态评估，仍值得作为赛后论文的对照实验。
+  - 整段建模：整段训练与整段推理均被同口径证伪（时序尺度错配、重叠平均降噪收益丢失）；未来若采用更长感受野或状态空间模型，需先解决 120 s 输入的尺度归一化问题。
+  - 解剖条件 A：个体胸廓几何、心脏位置与电极贴放差异是固定 $A$ 矩阵的主要残差来源。可基于官方 userinfo 的身高、体重、年龄、性别，用低秩 hypernetwork 预测 $A$ 的修正量： equation A_i=A_phys+g(u_i)A_lowrank, equation 其中肢体行严格固定以保留 Einthoven/Goldberger 恒等式，修正量零初始化、只作用于胸导行。已有证据表明“自由学习 $A$”不可行：PCA 基往返 CC 仅 0.5628、逐人 oracle $A$ 使 CC 崩溃（$-0.07$）、个体 $A$ 差异的 LOO 可推断性 $R^2=-2.2$、动态胸导字典 $A$ 为 0.4030 对固定 $A$ 0.4169。因此该方向必须走“物理锚定 + 低秩 + 零初始化”的强约束路线，预期增益 $<0.005$，属赛后论文与答辩展望。
+  - 生成式建模：扩散/流匹配可建模波形分布，但当前评分是整段 Pearson，确定性回归已直接优化该目标；生成式路线的价值更多在于形态多样性而非分数。
+- id: c4-achievements
+  role: achievements
+  layout: bullets
+  chapter: 4
+  section: 总结与展望
+  subsection: 03　攻读学位期间取得的成果
+  takeaway: 〔待填写〕
+  bullets:
+  - 〔待填写〕
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 〔待填写〕
+    key: 〔待填写〕
+    seconds: 23
+    transition: 〔待填写〕
+    questions:
+    - 〔待填写〕
+  source: []
+  hints:
+  - P1 参赛程序 v15.1：Windows 单文件 EXE，36 文件 / 207.2 MB。
+  - P2 官方六轮评测总分 0.7989（gen1 0.7986 / gen6_scale 0.7986 / gen6_d6 0.7999）。
+  - P3 完整复现链：训练与推理源码、4 个交付权重、校准表、README。
+- id: thanks
+  role: thanks
+  layout: thanks
+  chapter: null
+  notes:
+    say: 汇报完毕，请各位老师批评指正。
+    key: ''
+    seconds: 10
+    transition: ''
+    questions: []

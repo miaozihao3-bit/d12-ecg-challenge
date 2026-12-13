@@ -1,0 +1,460 @@
+meta:
+  stage: defense
+  theme: generic
+  minutes: 8
+  title_lines:
+  - 基于 VCG 瓶颈架构的稀疏导联 12 导联 ECG 生成系统设计及应用
+  author: 队伍 5617
+  supervisor: —
+  supervisor_title: —
+  subject: 智能穿戴与运动健康技术赛道 赛题一
+  school: —
+  date: 2026 年 10 月
+  logo: null
+  inventory_sha256: 8e43162ab6e1f5732e8cd8415b92f3c213483388633244e94183ded15d80f7a1
+  extra_packages:
+  - competition
+  chapters:
+  - number: 1
+    title: 作品概述
+    role: intro
+  - number: 2
+    title: 作品方案设计及实现
+    role: foundation
+  - number: 3
+    title: 测试方案与结果
+    role: research
+  - number: 4
+    title: 总结与展望
+    role: conclusion
+frames:
+- id: cover
+  role: cover
+  layout: cover
+  chapter: null
+  notes:
+    say: 各位评委老师好，我们是队伍 5617，作品是稀疏导联 12 导联 ECG 生成。
+    key: 8 分钟，先看五个数字。
+    seconds: 15
+    transition: 从 0.045 开始。
+    questions: []
+- id: toc
+  role: toc
+  layout: toc
+  chapter: 0
+  notes:
+    say: 汇报分四段：任务口径、物理架构、诊断闭环、最终结果。
+    key: 任务、架构、诊断、结果。
+    seconds: 8
+    transition: 先看任务怎么考。
+    questions: []
+- id: c1-background
+  role: background
+  layout: bullets
+  chapter: 1
+  section: 作品概述
+  subsection: 背景与动机
+  takeaway: 可穿戴只有 1–6 导，胸导缺 Z 轴。
+  bullets:
+  - ECG 是心律失常与心肌缺血的核心检查。
+  - 临床标准是 12 导，可穿戴通常只有 1–6 导。
+  - 单导 I 在额面，胸导需要 Z 轴。
+  - 居家场景需要少量导联生成完整 12 导。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 心电图是心律失常和心肌缺血的核心检查，临床标准是 12 导。可穿戴设备通常只有 1 到 6 导：手表测 I 导，体脂秤测肢体六导，两者都在额面，拿不到胸导需要的 Z 轴。我们想在居家场景用少量导联补出完整 12 导，让可穿戴筛查接近临床口径。赛题只按 11 导整段相关评分，这个口径决定了后面所有设计，也成为全部工程决策的起点。
+    key: 0.045 到 0.7989。
+    seconds: 30
+    transition: 为什么会错？先看任务口径。
+    questions:
+    - 0.045 是怎么定位到相位问题的？
+- id: c1-status
+  role: status
+  layout: bullets
+  chapter: 1
+  section: 作品概述
+  subsection: 五个数字
+  takeaway: 变的不是能力，是我们对任务的理解。
+  bullets:
+  - v10.1 0.045：相位错位，输出真实但时间轴错了。
+  - v11 0.054：全范围滞后搜索，确认管线没病。
+  - v12 0.7721：透明兜底，把不可解变成可交付。
+  - v14 +0.0127；v15 +0.0140；v15.1 0.7989。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 五个数字交代演进：0.045 和 0.054 来自同一个模型，输出波形真实但相位错了，整段相关几乎为零；0.7721 是第三轮的透明兜底，把不可解样本变成可交付；0.7848 和 0.7989 是后面两次审计式冲刺，分别来自推理层和模型层。变的不是模型能力，而是我们对任务的理解。每个数字都能在论文原句里找到出处。
+    key: 0.045 到 0.7989。
+    seconds: 22
+    transition: 为什么单导能生成 12 导？看物理。
+    questions:
+    - 0.045 是怎么定位到相位问题的？
+- id: c1-challenges
+  role: challenges
+  layout: cards
+  chapter: 1
+  section: 作品概述
+  subsection: 核心挑战
+  takeaway: 无重叠时，任务在信息上不可解。
+  bullets:
+  - 设备与金标准独立启动；无重叠时输入不含金标准段，任何模型都无法恢复。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 核心挑战只有一个：设备与金标准独立启动，时间轴可能完全错开；没有重叠时，输入里不含金标准那一段，任何模型都无法恢复。这不是模型容量问题，而是信息论问题：输入与目标之间的互信息为零，再大的网络也只能输出与目标无关的波形。所以我们先把对齐做成可验证的工程步骤，再谈兜底与模型。这也是后来所有设计的第一原则。
+    key: 无重叠，不可解。
+    seconds: 22
+    transition: 所以任务规则要看清。
+    questions:
+    - 为什么不能靠模型硬生成？
+- id: c1-organization
+  role: organization
+  layout: cards
+  chapter: 1
+  section: 作品概述
+  subsection: 任务口径
+  takeaway: 整段、11 导、50 人，任何一处错位都会毁掉全局。
+  bullets:
+  - 评分 0.50 gen1 + 0.25 scale + 0.25 d6。
+  - 只计 II–V6 共 11 导，I 导不计分。
+  - 2 分钟整段 Pearson，不是切段平均。
+  - Windows EXE，50 人未公开测试集。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 任务有三个陷阱：第一，评分是 2 分钟整段 Pearson，不是切段平均；第二，只计 11 导， I 导不计分；第三，四台设备独立启动，时间轴可能完全错开。三个陷阱叠加，任何一处错位 都会让整段相关归零，所以先对齐、再谈模型。这三条决定了后面所有工程选择：先对齐、再兜底、最后才是模型容量。如果顺序反了，分数会直接归零。
+    key: 整段、11 导、异步。
+    seconds: 25
+    transition: 为什么单导能生成 12 导？看物理。
+    questions:
+    - 为什么 I 导不计分？
+    - 为什么整段评分比切段难？
+- id: c2-toc
+  role: toc
+  layout: toc
+  chapter: 2
+  notes:
+    say: 第二段，物理架构。
+    key: 方案设计与实现。
+    seconds: 6
+    transition: 先看 VCG 瓶颈。
+    questions: []
+- id: c2-principle
+  role: foundation
+  layout: equations-figure
+  chapter: 2
+  section: 2.1 技术路线
+  subsection: 物理约束
+  takeaway: 12 导不是 12 个信号，是同一个 3D 向量的 12 次投影。
+  bullets:
+  - 模型只输出 3 通道 VCG，固定 A 投影成 12 导。
+  - 肢体导在额面，胸导需要 Z 轴。
+  - 单导 I 到胸导的信息不完备，这是物理上限。
+  figures: []
+  equations:
+  - label: eq:vcg
+  - label: eq:res
+  table: null
+  paper: null
+  notes:
+    say: 12 导不是 12 个独立信号，而是同一个 3D 心电向量在 12 个方向上的投影。模型只输出 3 通道 VCG，再用固定物理矩阵 A 投影成 12 导，导联关系天然自洽。输出端再加一个 零初始化残差头，修正真实体表电场对理想投影的偏离，最坏情况学成零残差，等于什么都没加。这也是为什么我们不直接回归
+      12 通道：那样会丢掉导联之间的物理约束。
+    key: E 等于 A 乘 v。
+    seconds: 34
+    transition: 这条物理约束怎么落到工程管线？
+    questions:
+    - VCG 不是新概念，你们的增量在哪？
+    - 残差头为什么不会破坏导联一致性？
+- id: c2-arch
+  role: foundation
+  layout: figure-bullets
+  chapter: 2
+  section: 2.1 技术路线
+  subsection: 工程管线
+  takeaway: 先对齐与兜底，再谈模型容量。
+  bullets:
+  - 四设备输入 → FFT 全范围相位校准。
+  - 置信度 <0.35 或覆盖 <80% → d12-I 兜底。
+  - WaveNet → VCG → A → 残差头 → 重叠拼接。
+  figures:
+  - label: fig:arch
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 管线先判断输入与金标准是否同一时间轴：用 I 类参考和 d12 I 导做 FFT 全范围互相关， 置信度低于 0.35 或覆盖率低于 80% 就判为无重叠，改用官方 d12-I 作为生成输入， 并已书面披露。之后才是 R 波切窗、WaveNet、VCG、固定
+      A、残差头和重叠拼接。这条管线里，任何一个阈值判错，后面的模型都救不回来。这也是我们敢把兜底写进交付说明的原因。
+    key: 对齐、兜底、生成。
+    seconds: 34
+    transition: 这套管线不是一次设计对的，是诊断出来的。
+    questions:
+    - 兜底是不是用了金标准？
+    - 置信度阈值怎么定的？
+- id: c3-toc
+  role: toc
+  layout: toc
+  chapter: 3
+  notes:
+    say: 第三段，诊断闭环。
+    key: 测试方案与结果。
+    seconds: 6
+    transition: 先定测试口径。
+    questions: []
+- id: c3-intro
+  role: intro
+  layout: bullets
+  chapter: 3
+  section: 3.1 测试方案
+  subsection: 研究内容 1：测试方案与结果
+  takeaway: 先定口径：官方 50 人，本地双协议。
+  bullets:
+  - 官方 50 人未公开测试集，11 导整段 Pearson。
+  - 本地 S 协议同步、A 协议异步；A 是官方代理。
+  - 切段赢、整段输的实验出现三次，之后只看整段。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 测试口径分两层：官方 50 人未公开测试集，按 11 导、2 分钟整段 Pearson 评分；本地有 S 协议和 A 协议，A 协议复现四设备独立启动，是官方形态的代理。我们预注册 0.005 的 噪声地板，并且只认整段口径，因为切段赢、整段输的实验出现过三次。这也是为什么我们后来不再用切段分数做决策。整段是唯一裁判，预注册线是
+      0.005。
+    key: 官方 50 人，本地双协议。
+    seconds: 25
+    transition: 从 0.045 开始诊断。
+    questions:
+    - 为什么只认整段口径？
+- id: c3-diagnosis
+  role: problem
+  layout: bullets
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: 诊断闭环
+  takeaway: 把失败讲成方法：签名对照 → 信息论 → 透明兜底。
+  bullets:
+  - 0.045 的指纹：RMSE 299 ≈ √2×231，r 恒为零。
+  - 0.054 的明细：1 人 d6=0.73，管线没病。
+  - 多数记录与金标准无重叠，任务在信息上不可解。
+  - 0.7721：d12-I 兜底，本地预测 0.7574 命中。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 第一轮先算指纹：RMSE 299 约等于根号 2 乘 231，r 恒为零，说明输出真实但相位错位。 第二轮看 50 人明细：只有 1 人 d6 到 0.73，其余接近零，管线没病；多数记录与金标准 没有时间重叠，任务在信息上不可解。第三轮用
+      d12-I 兜底，本地预测 0.7574，官方 0.7721。这三步后来成了我们所有版本的标准诊断流程。
+    key: 签名对照，信息论定论。
+    seconds: 38
+    transition: 兜底解决可解性，接下来修纯损耗。
+    questions:
+    - 你们怎么证明是相位错位，不是模型不行？
+    - 三次预测命中是巧合吗？
+- id: c3-v14
+  role: method
+  layout: bullets
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: 推理层审计
+  takeaway: 先修纯损耗：首尾零区与重叠平均。
+  bullets:
+  - 旧管线首尾未覆盖区填 0，整段 Pearson 里是负贡献。
+  - v14：stride 2 + 首尾全覆盖，每点约 2.5 段覆盖。
+  - 官方 +0.0127，41 升 / 9 平 / 0 退。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 兜底解决可解性，接下来修纯损耗。旧管线首尾未覆盖区填零，在整段 Pearson 里是纯负贡献。 v14 改成 stride 2、首尾全覆盖，每个点约 2.5 段覆盖，重叠区做简单平均，等于多次独立 预测降噪。零训练改动，官方
+      +0.0127，41 人上升、9 人持平、0 人回退。这次改动没有动任何权重，所以风险最低。它也是 v15 之前最稳的一步。
+    key: 纯推理，零训练。
+    seconds: 29
+    transition: 修完损耗，再动模型。
+    questions:
+    - 为什么不用 Hann 加权？
+    - 2.5 倍前向会不会超时？
+- id: c3-v15
+  role: method
+  layout: bullets
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: 模型层审计
+  takeaway: 524 个参数，换来 +0.0140。
+  bullets:
+  - output = A·v(t) + f_res(v(t))，末层零初始化。
+  - 主干 1.6M 全部冻结，最坏学成零残差。
+  - 胸导 +0.021，肢体 +0.006；V5 +0.033。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 修完损耗再动模型。v15 在输出端加一个 524 参数的零初始化 MLP 残差头，主干 1.6M 全部 冻结。零初始化保证训练起点与上一版逐位一致，最坏学成零残差就无损回退。官方 +0.0140， 胸导 +0.021、肢体 +0.006，V5
+      最高 +0.033，方向和物理判断一致。这也是为什么它能在官方形态下几乎不增加风险。
+    key: 524 参数，零初始化。
+    seconds: 29
+    transition: 六轮成绩汇总。
+    questions:
+    - 为什么只加在输出端？
+    - 残差头会不会过拟合？
+- id: c3-results
+  role: experiment
+  layout: table
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: 六轮成绩
+  takeaway: 官方六轮 0.7989，五轮最优后再 +0.0001。
+  bullets: []
+  figures: []
+  equations: []
+  table: tab:rounds
+  paper: null
+  notes:
+    say: 六轮成绩汇总：从 0.045 到 0.7989，三次本地预测与官方偏差都在 0.002 以内。最后一轮 v15.1 只涨 0.0001，因为 49/50 人的三个任务分数逐位相同，只有 1 人 d6 变了。这说明 官方测试几乎全走同一条
+      d12-I 兜底路径，res6 和 tzcmap 在官方形态下几乎不触发。这也是我们后来判断 v15.1 几乎不会涨分的依据。
+    key: 0.7989，49/50 同分。
+    seconds: 29
+    transition: 这个分数离前五还有距离，差在哪？
+    questions:
+    - 为什么 v15.1 只涨了 0.0001？
+    - 49/50 同分说明什么？
+- id: c3-limits
+  role: method
+  layout: bullets
+  chapter: 3
+  section: 3.6 局限
+  subsection: 边界
+  takeaway: 0.04 的差距在信息源，不在模型。
+  bullets:
+  - V3 0.697 / III 0.726 / V1 0.728，最弱的是信息最受限的导联。
+  - 最低 0.363，底部 5 人拉低均值约 0.018。
+  - d12 只返回 I 导；再用多导属违规。
+  - 单导 I 缺 Z 轴，2 分钟整段 0.80 已接近上沿。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 这个分数离前五还有 0.04 左右。差距不在模型，而在信息源：V3 0.697、III 0.726、 V1 0.728，最弱的恰好是单导信息最受限的导联。最低 0.363，底部 5 人把均值拉低约 0.018。 d12 只返回
+      I 导，再用多导属违规，我们没有越界。所以剩余时间我们不再抠模型，而是转去准备答辩。这是理性的止损。
+    key: 信息源，不是模型。
+    seconds: 29
+    transition: 最后收研究结论。
+    questions:
+    - 为什么不把 A 学出来？
+    - 如果官方开放多导，你们能到多少？
+- id: c3-summary
+  role: summary
+  layout: bullets
+  chapter: 3
+  section: 3.2 官方评测结果分析
+  subsection: 研究小结
+  takeaway: 0.80 已接近单导信息上沿。
+  bullets:
+  - 官方 0.7989，三次预测偏差 ≤0.002。
+  - 49/50 三任务同分，官方几乎全兜底。
+  - 最弱导联是 V3 / III / V1，信息约束最强。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 研究结论有三条：官方 0.7989，三次预测偏差不超过 0.002；49/50 三任务同分，证明官方 几乎全兜底；最弱导联是 V3、III、V1，受单导信息约束最强。2 分钟整段 0.80 已接近 文献单导重建的上沿，继续抠模型的边际很小。继续投入模型的边际收益已经低于噪声地板。这是我们对赛道的判断，也是答辩的重点。
+    key: 0.80 接近上沿。
+    seconds: 20
+    transition: 最后总结创新与展望。
+    questions:
+    - 为什么说接近上沿？
+- id: c4-toc
+  role: toc
+  layout: toc
+  chapter: 4
+  notes:
+    say: 最后一段，创新与展望。
+    key: 总结与展望。
+    seconds: 6
+    transition: 三条创新。
+    questions: []
+- id: c4-innovation
+  role: innovation
+  layout: cards
+  chapter: 4
+  section: 总结与展望
+  subsection: 01　主要创新点
+  takeaway: 物理瓶颈保证一致性，诊断闭环应对现实。
+  bullets:
+  - 针对稀疏导联信息不完备与异步错位，提出 VCG 物理瓶颈与零初始化残差头，实现 12 导一致生成和官方 0.0140 增益；并以诊断闭环三次预测偏差不超过 0.002。（第 3 章）
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 最后收三件事。第一，VCG 瓶颈，PCA 往返 0.5628，物理 A 0.8690，增益来自物理结构 而不是参数量。第二，零初始化残差头，524 参数，官方 +0.0140，最坏无损。第三，诊断 闭环，从总分反馈定位相位、无重叠和口径问题，三次预测偏差不超过
+      0.002。这三件事分别对应架构、训练和工程方法。它们共同支撑 0.7989。
+    key: 物理、残差、诊断。
+    seconds: 29
+    transition: 下一步做什么。
+    questions:
+    - 你们最大的创新是哪一个？
+    - 负结果算不算成果？
+- id: c4-outlook
+  role: outlook
+  layout: outlook
+  chapter: 4
+  section: 总结与展望
+  subsection: 02　未来研究展望
+  takeaway: 下一步：解剖条件 A 与多源预训练。
+  bullets:
+  - 解剖条件 A：固定 A + 低秩修正，零初始化。
+  - 外部预训练：PTB + CPSC + Shaoxing，A 形态评估。
+  - 整段建模：先解决 120 s 尺度归一化。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 下一步有三个方向：解剖条件 A，用身高体重年龄性别预测固定 A 的低秩修正，肢体行严格 固定；外部多源预训练，在官方 A 形态下重新评估；整段建模，先解决 120 秒输入的尺度 归一化。三项目标都低于 0.005，定位为赛后论文和答辩展望。这三条都不是为了这次分数，而是为了赛后论文和后续研究。我们把边界写清楚，也把下一步写清楚。
+    key: 解剖 A、多源、整段。
+    seconds: 20
+    transition: 最后是交付。
+    questions:
+    - 解剖条件 A 为什么现在不做？
+- id: achievements
+  role: achievements
+  layout: bullets
+  chapter: 4
+  section: 总结与展望
+  subsection: 03　成果与交付
+  takeaway: 交付：EXE、0.7989、完整复现链。
+  bullets:
+  - 参赛程序 v15.1：Windows 单文件 EXE。
+  - 官方六轮 0.7989；49/50 兜底证据。
+  - 源码、4 个权重、校准表、README 全交付。
+  figures: []
+  equations: []
+  table: null
+  paper: null
+  notes:
+    say: 交付物包括：Windows 单文件 EXE，参赛程序 v15.1；官方六轮 0.7989 的完整成绩； 以及源码、4 个交付权重、校准表和 README 组成的复现链。报告 11 页，答辩 8 分钟， 所有数字都可回到论文原句。这些材料保证评委可以复核每一个数字。报告、代码、权重和校准表都在交付包里，复现链是完整的，可以逐项复核。
+    key: EXE、0.7989、复现链。
+    seconds: 15
+    transition: 谢谢，欢迎提问。
+    questions: []
+- id: thanks
+  role: thanks
+  layout: thanks
+  chapter: null
+  notes:
+    say: 谢谢各位评委，欢迎提问。
+    key: 队伍 5617。
+    seconds: 10
+    transition: ''
+    questions: []

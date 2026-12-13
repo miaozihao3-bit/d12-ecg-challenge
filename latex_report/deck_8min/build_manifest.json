@@ -1,0 +1,18 @@
+{
+  "skill": "latex-defense-zh",
+  "version": "6.0.0",
+  "theme": "GenericDefense",
+  "stage": "defense",
+  "frames": 22,
+  "plan_sha256": "26b654709e68b71e443eab3d37d1763cb9d6c32d45c01fd65c3730f77ceb5e5a",
+  "inventory_sha256": "8e43162ab6e1f5732e8cd8415b92f3c213483388633244e94183ded15d80f7a1",
+  "files": {
+    "defense.tex": "58fd296a2c148d90af6960a53386611cb3420a8c3a012a367253fd58f7af4f71",
+    "notes.md": "1daef2fce668c564f8961073bb53b75a3d8ab46a480a78fdfbe0e31ed93f1da7",
+    "thesis-macros.tex": "3725001e965ce858857521cc19d09d6efe71beed7ab63da00ff39b2b432c413c",
+    "beamerthemeYanshanDefense.sty": "772699bfb041dcdd6cb8b2eed27cd79bcb3f4a2db92191d2c2fb1d7bf97acc5c",
+    "beamerthemeGenericDefense.sty": "401c8b2be15d9c3ae0df1daf8a2b9a0678f025d7212948328a2ae422eaab7652",
+    "defense-layouts.sty": "654aee3af7fb993ee3fca98707d1f56c9716bc5731e773b24d7d48a49e21331e"
+  },
+  "warnings": []
+}

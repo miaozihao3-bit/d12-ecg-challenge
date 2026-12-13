@@ -1,0 +1,53 @@
+\chapter{作品概述}
+
+\section{背景及意义}
+
+心电图（ECG）是识别心律失常、心肌缺血等心脏异常的核心检查手段，临床标准为 12 导联 ECG：6 个肢体导联（I、II、III、aVR、aVL、aVF）与 6 个胸导联（V1--V6），从不同空间视角记录心电活动。消费级可穿戴设备通常只有 1--6 个导联：智能手表测量 I 导联，体脂秤测量肢体六导联，均无法覆盖胸导联所需的前后向（$Z$ 轴）信息。
+
+若能用少量可穿戴导联生成完整 12 导联 ECG，用户即可在居家场景获得接近临床标准的心电检查，对心脏健康的常态化监测具有现实价值。本赛题要求程序在官方未公开测试集上运行，处理手表单导、体脂秤、心电图机六导和 d12 参考四种输入，输出三个任务的 12 导联信号，按 2 分钟整段相关系数评分。
+
+\section{研究基础}
+
+12 导联 ECG 并非 12 个独立信号，而是 3D 心电向量 $\mathbf{v}(t)=(X,Y,Z)$ 在 12 个导联方向上的线性投影：
+\begin{equation}\label{eq:vcg}
+\mathbf{E}(t)=\mathbf{A}\mathbf{v}(t),
+\end{equation}
+其中 $\mathbf{A}$（$12\times3$）为导联方向矩阵，由 Frank 导联系统与 Kors 变换等经典工作确定\cite{frank1956,kors1990}。肢体导联位于额面（$Z=0$，秩为 2），胸导联包含 $Z$ 分量，因此单导 I（额面）到胸导的映射在信息上是不完备的——这是本任务的核心物理约束，也是后续所有方案的出发点。近年亦有以 VCG 为中间表示做导联重建的探索\cite{lvcg2026,zeng2024}；单导/少导重建的代表工作包括 ECGrecover\cite{ecgrecover2024}、M2Eformer\cite{m2eformer2024} 与 ECG12-PerceptNet\cite{ecg12perceptnet2025}。
+
+可行的方法脉络包括：直接回归 12 通道、以 VCG 为中间表示、以数据驱动 PCA 基替代物理 $\mathbf{A}$、以及以生成式模型（扩散/流匹配）建模波形分布。本作品选择 VCG 瓶颈路线，并在同一评测口径下与直接回归、PCA 投影做了对照。
+
+\section{需求分析}
+
+官方接口（2026 定版）\cite{official2026} 要求：
+\begin{itemize}
+\item 程序打包为 Windows EXE，置于 \texttt{test\_data} 同级，启动后自动遍历全部被试，结果写入同级 \texttt{results/} 下的编号 CSV；
+\item 每位被试提供 watch 单导、scale 12 通道、d6 肢体六导、d12 的 I 导联；
+\item 每个任务输出 12 导联 $\times$ 恰好 60000 点 @500~Hz、单位 $\mu$V、全部有限数值；CSV 固定 39 列、60001 行（sample\_index 0--59999）；
+\item 评分只计 II、III、aVR、aVL、aVF、V1--V6 共 11 导，金标准为官方预处理后的 d12；
+\item 官方测试中四设备独立启动，d12 的 I 导联用于各设备时间相位校准；接口明确 d6 只返回 6 个肢体导联、d12 只返回 I 导。
+\end{itemize}
+\begin{equation}\label{eq:score}
+S=0.50R_{\mathrm{gen1}}+0.25R_{\mathrm{scale}}+0.25R_{\mathrm{d6}}.
+\end{equation}
+
+需求可归纳为三类：（1）高保真生成（整段波形相关）；（2）跨设备时间对齐（否则整段 CC 直接失效）；（3）工程鲁棒性（设备缺失、文件损坏、单人异常均不能导致整场评测失败）。
+
+\section{研究目标与已实现指标}
+
+\begin{table}[htbp]
+\centering
+\caption{研究目标与官方评测结果}
+\label{tab:targets}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+目标 & 已实现 \\
+\midrule
+gen1 单导 $\rightarrow$ 12 导，整段 CC 最大化（50\% 权重） & 官方 $r=0.7986$ \\
+gen6\_d6 六导 $\rightarrow$ 12 导（25\%） & 官方 $r=0.7999$ \\
+gen6\_scale 体脂秤 $\rightarrow$ 12 导（25\%） & 官方 $r=0.7986$ \\
+三任务加权总分 & 官方 $0.7989$（六轮） \\
+EXE 独立运行、CPU 预算内 & 约 63~s/人（预算 75~s） \\
+输出格式与缺失兜底 & 39 列 / $12\times60000$ @500~Hz / 三任务永不缺人 \\
+\bottomrule
+\end{tabularx}
+\end{table}

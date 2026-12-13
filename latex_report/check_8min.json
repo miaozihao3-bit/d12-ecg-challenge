@@ -1,0 +1,190 @@
+﻿{
+  "deck": "defense.tex",
+  "findings": [
+    {
+      "code": "D-COVERAGE",
+      "severity": "Major",
+      "priority": "P1",
+      "source_kind": "script",
+      "frame": "c1-background",
+      "line": 63,
+      "file": "defense.tex",
+      "message": "第 1 章（intro）缺少页角色：status、challenges",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c1-background",
+      "line": 21,
+      "file": "notes.md",
+      "message": "「说什么」116 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c1-organization",
+      "line": 29,
+      "file": "notes.md",
+      "message": "「说什么」105 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c2-principle",
+      "line": 45,
+      "file": "notes.md",
+      "message": "「说什么」122 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c2-arch",
+      "line": 53,
+      "file": "notes.md",
+      "message": "「说什么」123 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c3-intro",
+      "line": 69,
+      "file": "notes.md",
+      "message": "「说什么」116 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c3-diagnosis",
+      "line": 77,
+      "file": "notes.md",
+      "message": "「说什么」133 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c3-v14",
+      "line": 85,
+      "file": "notes.md",
+      "message": "「说什么」127 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c3-v15",
+      "line": 93,
+      "file": "notes.md",
+      "message": "「说什么」128 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c3-results",
+      "line": 101,
+      "file": "notes.md",
+      "message": "「说什么」136 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c3-limits",
+      "line": 109,
+      "file": "notes.md",
+      "message": "「说什么」119 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c3-summary",
+      "line": 117,
+      "file": "notes.md",
+      "message": "「说什么」111 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-CHAIN",
+      "severity": "Major",
+      "priority": "P1",
+      "source_kind": "script",
+      "frame": "c4-innovation",
+      "line": 228,
+      "file": "defense.tex",
+      "message": "创新点卡片 4 张，研究章引言页 1 个；两者应相等",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c4-innovation",
+      "line": 133,
+      "file": "notes.md",
+      "message": "「说什么」127 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "c4-outlook",
+      "line": 141,
+      "file": "notes.md",
+      "message": "「说什么」110 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    },
+    {
+      "code": "D-NOTES",
+      "severity": "Minor",
+      "priority": "P2",
+      "source_kind": "script",
+      "frame": "achievements",
+      "line": 149,
+      "file": "notes.md",
+      "message": "「说什么」100 字，内容页应为 150–250 字",
+      "meaning_check": ""
+    }
+  ],
+  "summary": {
+    "Critical": 0,
+    "Major": 2,
+    "Minor": 14,
+    "Info": 0
+  },
+  "skipped": [
+    "D-BUDGET"
+  ]
+}

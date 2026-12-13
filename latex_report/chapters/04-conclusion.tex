@@ -1,0 +1,41 @@
+\chapter{总结与展望}
+
+\section{作品展示}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_waveform.png}
+\caption{生成 12 导联与金标准波形对照}
+\label{fig:waveform}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{可执行程序}：参赛程序.exe，与 \texttt{test\_data} 同级放置即可自动处理全部被试，输出 \texttt{results/} 下的编号 CSV。
+\item \textbf{结果文件}：每被试 39 列 CSV，含 gen1 / gen6\_scale / gen6\_d6 三任务各 12 导 $\times$ 60000 点 @500~Hz。
+\item \textbf{图表}：技术路线、消融对比、信息论上限、分导联 CC、生成波形对照。
+\item \textbf{复现材料}：训练/推理源码、4 个交付权重、\texttt{calib\_mean.json}、README。
+\end{itemize}
+
+\section{主要工作与创新}
+
+\begin{itemize}
+\item 提出 VCG 生成瓶颈：模型只输出 3 通道心电向量，经固定物理 $\mathbf{A}$ 投影为 12 导，从结构上保证导联一致性。
+\item 提出零初始化输出残差头：524 参数、主干冻结，官方增益 +0.0140，最坏情况无损回退。
+\item 建立诊断闭环：从官方总分级别的反馈出发，用签名对照法定位相位错位与无重叠，三次本地预测偏差 $\le0.002$。
+\item 完成官方接口适配与工程加固：三件套逐字节一致，CPU 单文件 EXE 在 75~s 预算内完成 50 人评测。
+\item 系统记录负结果：整段推理 $-0.04$、PTB 两阶段 +0.0029、体脂秤映射头官方零触发，明确单导信息论上限。
+\end{itemize}
+
+\section{展望}
+
+\begin{itemize}
+\item \textbf{若官方允许 d12 多导参考}：本地“兜底六导化”实验在 S 协议可兑现约 +0.0125（gen6\_scale 0.7768$\rightarrow$0.8269），是最直接的上行空间；当前因接口仅返回 I 导而放弃。
+\item \textbf{外部 12 导联预训练}：PTB-XL\cite{ptbxl2020} 两阶段在 S 协议仅 +0.0029，低于噪声地板；若引入 CPSC2018、Shaoxing 等多源数据并以官方 A 形态评估，仍值得作为赛后论文的对照实验。
+\item \textbf{整段建模}：整段训练与整段推理均被同口径证伪（时序尺度错配、重叠平均降噪收益丢失）；未来若采用更长感受野或状态空间模型，需先解决 120~s 输入的尺度归一化问题。
+\item \textbf{解剖条件 A}：个体胸廓几何、心脏位置与电极贴放差异是固定 $\mathbf{A}$ 矩阵的主要残差来源。可基于官方 \texttt{userinfo} 的身高、体重、年龄、性别，用低秩 hypernetwork 预测 $\mathbf{A}$ 的修正量：
+\begin{equation}\label{eq:anatomy}
+\mathbf{A}_i=\mathbf{A}_{\mathrm{phys}}+g(\mathbf{u}_i)\Delta\mathbf{A}_{\mathrm{lowrank}},
+\end{equation}
+其中肢体行严格固定以保留 Einthoven/Goldberger 恒等式，修正量零初始化、只作用于胸导行。已有证据表明“自由学习 $\mathbf{A}$”不可行：PCA 基往返 CC 仅 0.5628、逐人 oracle $\mathbf{A}$ 使 CC 崩溃（$-0.07$）、个体 $\mathbf{A}$ 差异的 LOO 可推断性 $R^2=-2.2$、动态胸导字典 $\mathbf{A}$ 为 0.4030 对固定 $\mathbf{A}$ 0.4169。因此该方向必须走“物理锚定 + 低秩 + 零初始化”的强约束路线，预期增益 $<0.005$，属赛后论文与答辩展望。
+\item \textbf{生成式建模}：扩散/流匹配可建模波形分布，但当前评分是整段 Pearson，确定性回归已直接优化该目标；生成式路线的价值更多在于形态多样性而非分数。
+\end{itemize}

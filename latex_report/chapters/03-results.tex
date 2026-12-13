@@ -1,0 +1,121 @@
+\chapter{测试方案与结果}
+
+\section{测试方案}
+
+\begin{itemize}
+\item \textbf{官方评测}：组委会在未公开测试集（50 人）上运行 EXE，按 11 导、2 分钟整段 Pearson、0.5/0.25/0.25 加权计算总分，并通过邮件返回逐人 JSON；提交按历史最优成绩排名。
+\item \textbf{本地双协议}：S 协议（同步模拟，输入由 d12 自身导联派生）与 A 协议（真实异步，复现官方四设备独立启动形态），各取 12 人验证集；A 协议是官方形态的本地代理。
+\item \textbf{预注册判据}：任何改动以 0.005 为噪声地板；A 协议（官方形态）不达标即回退，不以 S 协议或切段口径替代裁决。
+\item \textbf{工程测试}：官方样例、真实 2 分钟数据、损坏被试集、39 列/60001 行/60000 点/500~Hz/全有限数值，均用官方 \texttt{read\_result} 校验。
+\end{itemize}
+
+\section{官方评测结果分析}
+
+\begin{table}[htbp]
+\centering
+\caption{官方六轮评测}
+\label{tab:rounds}
+\begin{tabular}{llll}
+\toprule
+轮次 & 版本 & 官方总分 & 关键改动 \\
+\midrule
+1 & v10.1 & 0.045 & 相位错位，诊断起点 \\
+2 & v11 & 0.054 & 全范围滞后搜索 \\
+3 & v12 & 0.7721 & 相位校准重写 + 低置信兜底 \\
+4 & v14 & 0.7848 & 重叠滑窗推理 \\
+5 & v15 & 0.7988 & 零初始化残差头 \\
+6 & v15.1 & 0.7989 & res6：仅 1 名被试的 d6 +0.025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+v15.1 官方分任务：gen1 0.7986、gen6\_scale 0.7986、gen6\_d6 0.7999；RMSE 174.6/179.0~$\mu$V（仅观察，不计分）。三任务几乎同分，说明官方测试中绝大多数被试走同一条 d12-I 兜底路径。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_ablation.png}
+\caption{关键改动的消融对比}
+\label{fig:ablation}
+\end{figure}
+
+\section{分导联与逐人分析}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_per_lead_cc.png}
+\caption{分导联相关系数（gen1，50 人）}
+\label{fig:perlead}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{分导联均值（gen1，50 人）}
+\label{tab:perlead}
+\begin{tabular}{lccccccccccc}
+\toprule
+导联 & II & III & aVR & aVL & aVF & V1 & V2 & V3 & V4 & V5 & V6 \\
+\midrule
+$r$ & 0.865 & 0.726 & 0.909 & 0.767 & 0.811 & 0.728 & 0.843 & 0.697 & 0.808 & 0.876 & 0.755 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+最弱的 V3、III、V1、V6、aVL 恰好是受单导信息约束最强的导联；残差头已把胸导整体提升 +0.021，进一步增益需要新的信息源。
+
+50 人分数：中位数 0.820、p90 0.908、最低 0.363、最高 0.942、标准差 0.102。分布左偏，均值被底部 5 人拖累；把底部 5 人从均值 0.55 抬到 0.75，总分约 +0.018，其余约 0.026 需全人群整体上移。
+
+逐人核对发现：\textbf{49/50 人的 gen1、gen6\_scale、gen6\_d6 分数逐位相同}，只有 1 名被试的 d6 与 gen1 不同（0.7537 对 0.7093）。这是“官方测试几乎全走 d12-I + 单导兜底”的直接证据。v15.1 官方复核中，该被试的 d6 提升到 0.7788（+0.025），其余 149 个任务-被试逐位不变，总分 +0.0001——与逐人分析预测完全一致。
+
+\section{工程指标}
+
+\begin{table}[htbp]
+\centering
+\caption{工程指标}
+\label{tab:engineering}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+指标 & 结果 \\
+\midrule
+EXE & 184.7~MiB 单文件，无需 Python/GPU \\
+运行时 & 官方样例 16.4~s；真实 2 分钟数据约 63~s/人（预算 75~s） \\
+输出 & 39 列、60001 行、$12\times60000$ 点 @500~Hz、$\mu$V、全有限 \\
+鲁棒性 & 单设备损坏$\rightarrow$抢救；全设备损坏$\rightarrow$零输出；三任务 CSV 永不缺人 \\
+交付包 & v15.1：36 文件、207.2~MB，EXE MD5 与构建产物一致 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{可行性与创新}
+
+\begin{itemize}
+\item \textbf{合规性}：只使用官方 \texttt{input.py} 的返回；d12 仅使用 I 导；未绕过接口、未读取测试标签。d12-I 兜底自 v12 起已向组委会书面披露并申请确认；截至本次提交未获明确书面答复，作品按“官方输入 + 透明披露”原则交付。
+\item \textbf{可复现}：训练/推理代码、权重、校准表、README 齐备；数据划分 seed 固定；cc\_only 损失使 seed 波动收窄一个数量级。
+\item \textbf{可部署}：CPU 单文件 EXE，预算内完成 50 人评测；异常路径均有兜底。
+\item \textbf{可解释}：VCG 固定投影有明确物理意义；残差头增益集中在胸导，与信息论分析一致。
+\end{itemize}
+
+创新点：
+\begin{enumerate}
+\item \textbf{VCG 生成瓶颈}：把心电向量图作为生成中间表示，固定 $\mathbf{A}$ 矩阵从物理上保证导联一致性；与 PCA 数据驱动基的对照（0.8690 对 0.5628）证明增益来自物理结构而非参数量。
+\item \textbf{零初始化输出残差头}：524 参数、主干冻结、零初始化，官方 +0.0140，最坏无损回退；胸导增益显著大于肢体，方向可解释。
+\item \textbf{诊断闭环的工程方法}：从官方总分级别的反馈出发，用“签名对照法”定位相位错位、无重叠、口径混用等问题，再以本地双协议预测官方结果，三次预测偏差 $\le0.002$。
+\item \textbf{透明兜底}：在信息不可解时使用官方 d12-I 作为生成输入，并向组委会书面披露；不越界使用 d12 多导。
+\item \textbf{系统负结果}：整段推理（$-0.04$）、整段训练（0.7558）、PTB 两阶段（+0.0029）、两阶段$\times$残差双 seed（$-0.0051$）、体脂秤映射头（官方零触发）均被同口径实验裁决。
+\end{enumerate}
+
+\section{局限}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_ceiling.png}
+\caption{单导信息论上限分析}
+\label{fig:ceiling}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{单导信息上限}：I 导位于额面，胸导所需的 $Z$ 轴信息不可观测；文献 10~s 段单导$\rightarrow$12 上限约 0.67--0.79，本作品 2 分钟整段 0.80 已接近该区间上沿。
+\item \textbf{官方测试形态}：四设备独立启动、多数无重叠，模型能力只在兜底路径上发挥作用；真实手表域无法在赛前完全覆盖。
+\item \textbf{d12 仅 I}：接口限制使“用 d12 多导提升兜底质量”不可行（属违规）；若官方开放，本地六导化实验可兑现约 +0.0125。
+\item \textbf{体脂秤映射未知}：官方未给出通道--导联映射，tzcmap 仅在存在真实重叠时才可能生效。
+\item \textbf{外部验证不足}：训练数据仅 200 人、单中心；未做外部临床队列验证。
+\end{itemize}

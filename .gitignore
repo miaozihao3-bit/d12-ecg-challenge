@@ -1,15 +1,118 @@
-# 只放行源码与说明；数据、权重、提交包、日志一律不进库
-/*
-!/.gitignore
-!/README.md
-!/submission/
-/submission/*
-!/submission/*.py
-!/submission/requirements.txt
-!/submission/calib_mean.json
-# 数据获取与打包类脚本不入库：暴露赛事数据通道，且对展示无价值
-/submission/download_*.py
-/submission/official_download.py
-/submission/test_*.py
-/submission/make_package.py
-/submission/report_final.py
+# ============================================================
+# 赛题一 12 导联 ECG 生成 — .gitignore
+# 只放行源码与说明文档；数据、权重、二进制、隐私 JSON 一律屏蔽
+# ============================================================
+
+# ---- 大文件与二进制 ----
+*.exe
+*.zip
+*.7z
+*.rar
+*.safetensors
+*.pdf
+
+# ---- 模型权重（任何位置）----
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.onnx
+
+# ---- 外部数据集 / 训练产物（隐私敏感 + 体量巨大）----
+submission/data/
+submission/weights/
+fromscratch/data/
+fromscratch/out/*.pt
+fromscratch/out/*.npz
+research_mamba/data/
+ptb_xl/
+ptb_diagnostic/
+shaoxing_ecg/
+cpsc2018/
+ecg_lead_gen_weights/
+baseline/results/*.pt
+baseline/results/*.pth
+
+# ---- 含隐私信息的下载/元数据 ----
+ecg_urls_*.json
+ecg_records.json
+watch_subjects.json
+
+# ---- PyInstaller 构建 ----
+build/
+dist/
+*.pkg
+*.manifest
+
+# ---- Python 缓存 ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- LaTeX 构建中间产物 ----
+*.aux
+*.log
+*.fdb_latexmk
+*.fls
+*.xdv
+*.nav
+*.snm
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
+# ---- 本地环境 / 工具链 ----
+build_env/
+.venv/
+venv/
+.env
+*.local
+
+# ---- AI / IDE 工具产物 ----
+.trae/
+.trae-html-share-packages/
+.trae-cn/
+.screenshots/
+.vscode/
+.idea/
+
+# ---- 运行时日志与验证输出 ----
+logs/
+_exe_*/
+_results/
+RATINGS/
+
+# ---- 根目录历史提交包 / 测试附件 / 样例数据 ----
+answer_暴食大海獭_赛题一_*.zip
+数据集/
+附件解压/
+答辩/
+_r3/exe_realtset/test_data/
+
+# ---- submission 内部：接口验证/下载工具（暴露数据通道，对展示无价值）----
+submission/download_*.py
+submission/official_download.py
+submission/test_*.py
+submission/make_package.py
+submission/report_final.py
+
+# ---- 根目录散落一次性探索脚本（保留 submission/、baseline/scripts/、
+#      research_mamba/、fromscratch/ 的结构化探索代码，屏蔽零散文件）----
+analyze_round2.py
+check_*.py
+config_download.py
+download_*.py
+eval_round1.py
+eval_single_models.py
+extract_all_watch.py
+fix_sdk.py
+make_npy_from_npz.py
+parse_watch_ecg.py
+prep_syn_data.py
+research_*.py
+run_round1.ps1
+v11_offset_test.py
+verify_new_data.py

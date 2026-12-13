@@ -1,0 +1,50 @@
+\documentclass[UTF8]{ctexrep}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+% 供 latex-defense-zh 提取的封面字段（用 \csname 定义，避免提取器把定义误当成字段值）
+\expandafter\def\csname school\endcsname#1{\def\theschool{#1}}
+\expandafter\def\csname subject\endcsname#1{\def\thesubject{#1}}
+\expandafter\def\csname supervisor\endcsname#1#2{\def\thesupervisor{#1}\def\thesupervisortitle{#2}}
+
+\title{基于 VCG 瓶颈架构的稀疏导联 12 导联 ECG 生成系统设计及应用}
+\author{队伍 5617}
+\school{—}
+\subject{智能穿戴与运动健康技术赛道 赛题一}
+\date{2026 年 10 月}
+\supervisor{—}{—}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本作品面向“少量可穿戴导联生成标准 12 导联心电图”任务，提出以心电向量图（VCG）为生成瓶颈的物理约束架构：模型只输出 3 通道心电向量，经固定导联方向矩阵投影为 12 导联；输出端叠加零初始化 MLP 残差头（524 参数，主干冻结）。工程侧完成官方接口适配、I 导联全范围互相关相位校准、低置信无重叠兜底、重叠滑窗推理与 Windows EXE 打包。官方六轮评测总分由 0.045 提升至 0.7989（gen1 0.7986 / gen6\_d6 0.7999 / gen6\_scale 0.7986），三次本地预测与官方实测偏差均不超过 0.002。
+
+\textbf{关键词：}12 导联心电图生成，心电向量图，VCG 瓶颈，残差修正，域自适应
+\end{abstract}
+
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-method}
+\include{chapters/03-results}
+\include{chapters/04-conclusion}
+
+\chapter*{成果与交付}
+\begin{itemize}
+\item 参赛程序 v15.1：Windows 单文件 EXE，36 文件 / 207.2~MB。
+\item 官方六轮评测总分 0.7989（gen1 0.7986 / gen6\_scale 0.7986 / gen6\_d6 0.7999）。
+\item 完整复现链：训练与推理源码、4 个交付权重、校准表、README。
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
