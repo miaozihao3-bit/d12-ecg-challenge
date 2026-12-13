@@ -116,3 +116,13 @@ research_*.py
 run_round1.ps1
 v11_offset_test.py
 verify_new_data.py
+
+# ---- 根目录散落个人笔记 / 知识手册（保留根目录 README.md）----
+/_必备知识点.md
+/_结论与改进方向.md
+/公开数据集清单.md
+/基础知识预习手册.md
+/学习地图.md
+/研究报告_*.md
+/竞赛注意点_赛题一.md
+/面试知识点清单_赛题一.md
